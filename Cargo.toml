@@ -2,6 +2,13 @@
 name = "magnitui"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
+description = "A terminal TensorBoard for training metrics — watch scalar curves from event files over SSH"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["tensorboard", "tui", "terminal", "metrics", "training"]
+categories = ["command-line-utilities", "visualization"]
+exclude = ["/.github", "*.png"]
 
 [dependencies]
 anyhow = "1.0.104"
@@ -10,3 +17,10 @@ crossterm = "0.29.0"
 ratatui = "0.30.2"
 regex = "1.13.1"
 walkdir = "2.5.0"
+
+# A single small static binary is the point — it gets scp'd to a login node.
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

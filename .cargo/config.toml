@@ -1,0 +1,5 @@
+# Cross-compile to a static Linux binary without a C toolchain or Docker.
+# Every dependency is pure Rust, so rust-lld can link it on its own.
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "target-feature=+crt-static"]
