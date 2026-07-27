@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "A terminal TensorBoard for training metrics — watch scalar curves from event files over SSH"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/andrewherndon/magnitui"
 readme = "README.md"
 keywords = ["tensorboard", "tui", "terminal", "metrics", "training"]
 categories = ["command-line-utilities", "visualization"]
